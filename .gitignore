@@ -1,0 +1,43 @@
+# ── Secretos (NUNCA subir) ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# ── Documento personal de traspaso (no público) ────────
+traspaso_*.md
+
+# ── Node / Angular ─────────────────────────────────────
+node_modules/
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# ── Python ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ── n8n (datos locales del contenedor) ─────────────────
+n8n/data/
+n8n/.n8n/
+
+# ── Supabase CLI ───────────────────────────────────────
+supabase/.temp/
+supabase/.branches/
+
+# ── Editor / SO ────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
