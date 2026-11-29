@@ -116,6 +116,11 @@ alter table public.historial_estados enable row level security;
 alter table public.miembros_equipo   enable row level security;  -- sin políticas = nadie desde la API
 
 -- Permisos de tabla (capa 1): mínimos necesarios
+-- service_role = secret key de n8n. Los proyectos nuevos de Supabase ya no
+-- otorgan permisos automáticos sobre tablas nuevas, así que se dan explícitos.
+grant select, insert, update, delete on public.leads, public.historial_estados, public.miembros_equipo to service_role;
+grant usage on sequence public.historial_estados_id_seq to service_role;
+
 revoke all on public.leads, public.historial_estados, public.miembros_equipo from anon, authenticated;
 grant select on public.leads, public.historial_estados to authenticated;
 grant update (estado) on public.leads to authenticated;          -- solo esa columna
