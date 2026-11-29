@@ -36,7 +36,7 @@ Panel interno Angular (login, leads, estados, dashboard)
 cp .env.example .env   # rellena tus claves / fill in your keys
 ```
 
-Los secretos (`service_role`, Turnstile secret, Gemini, Gmail, Telegram) **nunca** se suben al repo.
+Los secretos (Supabase secret key, Turnstile secret, Gemini, Gmail, Telegram) **nunca** se suben al repo.
 
 ## Autor / Author
 
