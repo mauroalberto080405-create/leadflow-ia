@@ -118,12 +118,15 @@ def subir(archivo: Path, activar: bool, error_workflow: str | None = None) -> st
     if error_workflow:
         wf["settings"]["errorWorkflow"] = error_workflow
     # Enlaza cada nodo con la credencial real de esta instalación (el JSON del repo solo lleva marcadores).
-    tipo_a_clave = {v["type"]: k for k, v in ids.items()}
+    # Primero las creadas por este script; si falta alguna (p. ej. Google Sheets, que se autoriza con OAuth
+    # desde la interfaz de n8n), se busca por tipo entre las credenciales existentes.
+    por_tipo = {v["type"]: {"id": v["id"], "name": v["name"]} for v in ids.values()}
+    for c in api("GET", "/credentials?limit=100").get("data", []):
+        por_tipo.setdefault(c["type"], {"id": c["id"], "name": c["name"]})
     for nodo in wf["nodes"]:
-        for tipo, ref in list(nodo.get("credentials", {}).items()):
-            clave = tipo_a_clave.get(tipo)
-            if clave:
-                nodo["credentials"][tipo] = {"id": ids[clave]["id"], "name": ids[clave]["name"]}
+        for tipo in list(nodo.get("credentials", {})):
+            if tipo in por_tipo:
+                nodo["credentials"][tipo] = por_tipo[tipo]
             else:
                 print(f"! Sin credencial '{tipo}' para el nodo '{nodo['name']}' (configúrala en n8n)")
     cuerpo = {k: wf[k] for k in ("name", "nodes", "connections", "settings")}

@@ -26,6 +26,7 @@ services:
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
       ALERTAS_EMAIL: ${GMAIL_USER:-}
       PANEL_URL: ${PANEL_URL:-http://localhost:4200}
+      GOOGLE_SHEET_ID: ${GOOGLE_SHEET_ID:-}
       # Opcional: CAs extra en las que confiar (p. ej. un antivirus que inspecciona TLS, como Norton).
       # Si n8n/certs/extra-ca.pem no existe, Node solo muestra un aviso y sigue normal.
       NODE_EXTRA_CA_CERTS: /certs/extra-ca.pem
