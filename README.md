@@ -11,9 +11,16 @@
 
 **Stack:** Angular 22 · Supabase (Auth + PostgreSQL + RLS) · n8n · Google Gemini · Gmail · Telegram · Google Sheets · Cloudflare Turnstile · Chart.js · GitHub Actions
 
-<!-- Capturas: guardar en docs/capturas/ y descomentar
-![Landing](docs/capturas/landing.png)
-![Dashboard](docs/capturas/dashboard.png)
+| Landing | Galería de lotes |
+|---|---|
+| ![Landing de Altos del Valle](docs/capturas/landing.jpg) | ![Galería de lotes](docs/capturas/galeria.jpg) |
+| **Login del panel** (email, Google y Turnstile) | **Formulario en móvil** (modo oscuro) |
+| ![Login del panel](docs/capturas/login.jpg) | <img src="docs/capturas/formulario-movil.jpg" alt="Formulario de contacto en móvil, modo oscuro" width="260"> |
+
+<!-- Panel interno: guardar dashboard.jpg y detalle.jpg en docs/capturas/ y descomentar
+| Dashboard | Detalle del lead |
+|---|---|
+| ![Dashboard con métricas y gráficos](docs/capturas/dashboard.jpg) | ![Detalle del lead con clasificación de la IA](docs/capturas/detalle.jpg) |
 -->
 
 ---
