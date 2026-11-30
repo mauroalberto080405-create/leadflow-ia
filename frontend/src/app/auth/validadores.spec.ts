@@ -11,7 +11,12 @@ describe('passwordFuerte', () => {
   });
 
   it('indica qué reglas cumple', () => {
-    expect(reglasPassword('abc')).toEqual({ largo: false, minuscula: true, mayuscula: false, numero: false });
+    expect(reglasPassword('abc')).toEqual({
+      largo: false,
+      minuscula: true,
+      mayuscula: false,
+      numero: false,
+    });
   });
 });
 

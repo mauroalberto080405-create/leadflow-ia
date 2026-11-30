@@ -7,7 +7,9 @@ export const authGuard: CanActivateFn = async (_ruta, estado) => {
   const auth = inject(AuthService);
   const router = inject(Router);
   await auth.listo;
-  return auth.autenticado() ? true : router.createUrlTree(['/login'], { queryParams: { volver: estado.url } });
+  return auth.autenticado()
+    ? true
+    : router.createUrlTree(['/login'], { queryParams: { volver: estado.url } });
 };
 
 /** /panel/**: además de sesión, el correo debe estar aprobado en miembros_equipo (lo decide la BD). */

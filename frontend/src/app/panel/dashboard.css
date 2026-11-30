@@ -1,0 +1,30 @@
+.cabecera { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+h1 { font-size: clamp(26px, 4vw, 34px); color: var(--text); margin: 0; }
+.sub { margin: 4px 0 0; color: var(--muted); }
+.alerta { color: var(--rojo); }
+
+.tarjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; transition: opacity 0.2s; }
+.tarjetas.cargando { opacity: 0.5; }
+.tarjeta { padding: 20px; }
+.tarjeta p { margin: 0; }
+.etiqueta { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.valor { font-family: var(--font-title); font-size: 40px; font-weight: 700; color: var(--text); line-height: 1.2; margin: 6px 0 2px !important; }
+.detalle { font-size: 13px; color: var(--muted); }
+.destacada { border-color: color-mix(in srgb, #e5533d 40%, var(--border)); }
+.destacada .valor { color: #e5533d; }
+
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grafico { padding: 20px; }
+.grafico.ancho { grid-column: 1 / -1; }
+h2 { font-family: var(--font-body); font-size: 15px; color: var(--text); margin: 0 0 12px; }
+h2 span { font-weight: 400; color: var(--muted); }
+.lienzo { position: relative; height: 260px; }
+
+@media (max-width: 900px) {
+  .tarjetas { grid-template-columns: repeat(2, 1fr); }
+  .graficos { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .valor { font-size: 32px; }
+  .lienzo { height: 220px; }
+}

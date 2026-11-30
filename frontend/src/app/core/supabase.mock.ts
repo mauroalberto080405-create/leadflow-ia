@@ -17,7 +17,10 @@ export function crearSupabaseFalso(sesionInicial: unknown = null) {
       updateUser: vi.fn(async (_args: unknown) => ({ error: null })),
       signOut: vi.fn(async () => ({ error: null })),
     },
-    rpc: vi.fn(async (_fn: string): Promise<{ data: unknown; error: unknown }> => ({ data: true, error: null })),
+    rpc: vi.fn(async (_fn: string): Promise<{ data: unknown; error: unknown }> => ({
+      data: true,
+      error: null,
+    })),
     /** Simula un evento de Supabase (SIGNED_IN, PASSWORD_RECOVERY, SIGNED_OUT…). */
     emitir: (evento: string, sesion: unknown) => oyente?.(evento, sesion),
   };

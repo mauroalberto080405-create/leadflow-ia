@@ -13,9 +13,12 @@ import { AuthLayout } from './auth-layout';
     <app-auth-layout titulo="Acceso pendiente">
       <div class="exito" role="status">
         <strong>Tu cuenta está activa</strong>
-        Pero <b>{{ email() }}</b> aún no tiene acceso al panel. Pide a un administrador que te agregue al equipo.
+        Pero <b>{{ email() }}</b> aún no tiene acceso al panel. Pide a un administrador que te
+        agregue al equipo.
       </div>
-      <p class="pie-form"><button class="btn btn-ghost" type="button" (click)="salir()">Cerrar sesión</button></p>
+      <p class="pie-form">
+        <button class="btn btn-ghost" type="button" (click)="salir()">Cerrar sesión</button>
+      </p>
     </app-auth-layout>
   `,
 })

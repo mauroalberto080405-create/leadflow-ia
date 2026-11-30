@@ -3,7 +3,9 @@ import { AuthError, Session } from '@supabase/supabase-js';
 import { SUPABASE } from './supabase.client';
 
 /** Traduce los errores de Supabase Auth a mensajes claros en español (sin revelar si un correo existe). */
-export function mensajeError(error: Pick<AuthError, 'code' | 'message'> | null | undefined): string {
+export function mensajeError(
+  error: Pick<AuthError, 'code' | 'message'> | null | undefined,
+): string {
   switch (error?.code) {
     case 'invalid_credentials':
       return 'Correo o contraseña incorrectos.';

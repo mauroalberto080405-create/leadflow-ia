@@ -1,0 +1,112 @@
+<header class="cabecera">
+  <div>
+    <h1>Leads</h1>
+    <p class="sub">Contactos captados por la landing, clasificados por la IA.</p>
+  </div>
+</header>
+
+<!-- Filtros -->
+<section class="panel-tarjeta filtros" aria-label="Filtros">
+  <div class="campo campo-busqueda">
+    <label for="busqueda">Buscar</label>
+    <input id="busqueda" type="search" placeholder="Nombre o correo" [value]="filtros().busqueda"
+      (input)="buscar($any($event.target).value)" />
+  </div>
+  <div class="campo">
+    <label for="temperatura">Temperatura</label>
+    <select id="temperatura" [value]="filtros().temperatura" (change)="cambiar('temperatura', $any($event.target).value)">
+      <option value="">Todas</option>
+      <option value="caliente">🔥 Caliente</option>
+      <option value="tibio">Tibio</option>
+      <option value="frio">Frío</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label for="origen">Origen</label>
+    <select id="origen" [value]="filtros().origen" (change)="cambiar('origen', $any($event.target).value)">
+      <option value="">Todos</option>
+      <option value="landing">Landing</option>
+      <option value="meta_ads">Meta Ads</option>
+      <option value="whatsapp">WhatsApp</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label for="estado">Estado</label>
+    <select id="estado" [value]="filtros().estado" (change)="cambiar('estado', $any($event.target).value)">
+      <option value="">Todos</option>
+      @for (e of estados; track e) {
+        <option [value]="e">{{ etiquetaEstado[e] }}</option>
+      }
+    </select>
+  </div>
+  <div class="campo">
+    <label for="desde">Desde</label>
+    <input id="desde" type="date" [value]="filtros().desde" (change)="cambiar('desde', $any($event.target).value)" />
+  </div>
+  <div class="campo">
+    <label for="hasta">Hasta</label>
+    <input id="hasta" type="date" [value]="filtros().hasta" (change)="cambiar('hasta', $any($event.target).value)" />
+  </div>
+  @if (hayFiltros()) {
+    <button type="button" class="btn btn-ghost limpiar" (click)="limpiar()">Limpiar</button>
+  }
+</section>
+
+<!-- Tabla -->
+<section class="panel-tarjeta tabla-contenedor" [attr.aria-busy]="datos.isLoading()">
+  @if (datos.error()) {
+    <p class="estado-vacio error" role="alert">No se pudieron cargar los leads. Revisa tu conexión y recarga la página.</p>
+  } @else if (!datos.isLoading() && leads().length === 0) {
+    <p class="estado-vacio">
+      {{ hayFiltros() ? 'Ningún lead coincide con los filtros.' : 'Aún no hay leads. Llegarán desde el formulario de la landing.' }}
+    </p>
+  } @else {
+    <table [class.cargando]="datos.isLoading()">
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th>
+          <th scope="col">Contacto</th>
+          <th scope="col">Presupuesto</th>
+          <th scope="col">Origen</th>
+          <th scope="col">IA</th>
+          <th scope="col">Estado</th>
+          <th scope="col"><span class="sr-only">Abrir</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of leads(); track l.id) {
+          <tr>
+            <td data-titulo="Fecha" class="fecha">{{ l.creado_en | date: 'dd/MM/yy HH:mm' : '-0500' }}</td>
+            <td data-titulo="Contacto">
+              <a class="nombre" [routerLink]="['/panel/leads', l.id]">{{ l.nombre }}</a>
+              <span class="email">{{ l.email }}</span>
+            </td>
+            <td data-titulo="Presupuesto">{{ l.presupuesto ?? '—' }}</td>
+            <td data-titulo="Origen">{{ etiquetaOrigen[l.origen] }}</td>
+            <td data-titulo="IA">
+              @if (l.temperatura) {
+                <span class="badge" [class]="'badge badge-' + l.temperatura">{{ l.temperatura }} · {{ l.puntaje }}</span>
+              } @else {
+                <span class="badge">sin clasificar</span>
+              }
+            </td>
+            <td data-titulo="Estado"><span [class]="'badge badge-' + l.estado">{{ etiquetaEstado[l.estado] }}</span></td>
+            <td class="accion"><a [routerLink]="['/panel/leads', l.id]" [attr.aria-label]="'Ver detalle de ' + l.nombre">Ver →</a></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
+
+<!-- Paginación -->
+@if (total() > 0) {
+  <nav class="paginacion" aria-label="Paginación">
+    <span>Mostrando {{ rango().inicio }}–{{ rango().fin }} de {{ total() }}</span>
+    <div class="botones">
+      <button type="button" class="btn btn-ghost" (click)="irA(pagina() - 1)" [disabled]="pagina() === 1">← Anterior</button>
+      <span class="pagina">{{ pagina() }} / {{ totalPaginas() }}</span>
+      <button type="button" class="btn btn-ghost" (click)="irA(pagina() + 1)" [disabled]="pagina() >= totalPaginas()">Siguiente →</button>
+    </div>
+  </nav>
+}

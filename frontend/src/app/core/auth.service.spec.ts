@@ -73,6 +73,8 @@ describe('mensajeError', () => {
   it('traduce errores conocidos y no revela detalles internos', () => {
     expect(mensajeError({ code: 'invalid_credentials', message: '' })).toContain('incorrectos');
     expect(mensajeError({ code: 'captcha_failed', message: '' })).toContain('captcha');
-    expect(mensajeError({ code: 'algo_raro', message: 'detalle interno' })).not.toContain('detalle');
+    expect(mensajeError({ code: 'algo_raro', message: 'detalle interno' })).not.toContain(
+      'detalle',
+    );
   });
 });

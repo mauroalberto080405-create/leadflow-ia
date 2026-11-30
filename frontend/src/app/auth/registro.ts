@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -27,18 +34,39 @@ import { coinciden, passwordFuerte, reglasPassword } from './validadores';
         <form [formGroup]="form" (ngSubmit)="registrar()" novalidate>
           <div class="campo">
             <label for="nombre">Nombre</label>
-            <input id="nombre" formControlName="nombre" autocomplete="name" [attr.aria-invalid]="invalido('nombre')" />
-            @if (invalido('nombre')) { <p class="error">Escribe tu nombre.</p> }
+            <input
+              id="nombre"
+              formControlName="nombre"
+              autocomplete="name"
+              [attr.aria-invalid]="invalido('nombre')"
+            />
+            @if (invalido('nombre')) {
+              <p class="error">Escribe tu nombre.</p>
+            }
           </div>
           <div class="campo">
             <label for="email">Correo</label>
-            <input id="email" type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="invalido('email')" />
-            @if (invalido('email')) { <p class="error">Escribe un correo válido.</p> }
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              [attr.aria-invalid]="invalido('email')"
+            />
+            @if (invalido('email')) {
+              <p class="error">Escribe un correo válido.</p>
+            }
           </div>
           <div class="campo">
             <label for="password">Contraseña</label>
-            <input id="password" type="password" formControlName="password" autocomplete="new-password"
-              [attr.aria-invalid]="invalido('password')" aria-describedby="reglas" />
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              autocomplete="new-password"
+              [attr.aria-invalid]="invalido('password')"
+              aria-describedby="reglas"
+            />
             <ul id="reglas" class="reglas">
               <li [class.ok]="reglas().largo">8+ caracteres</li>
               <li [class.ok]="reglas().mayuscula">Una mayúscula</li>
@@ -48,15 +76,27 @@ import { coinciden, passwordFuerte, reglasPassword } from './validadores';
           </div>
           <div class="campo">
             <label for="confirmar">Repite la contraseña</label>
-            <input id="confirmar" type="password" formControlName="confirmar" autocomplete="new-password"
-              [attr.aria-invalid]="form.hasError('noCoinciden') && form.controls.confirmar.touched" />
+            <input
+              id="confirmar"
+              type="password"
+              formControlName="confirmar"
+              autocomplete="new-password"
+              [attr.aria-invalid]="form.hasError('noCoinciden') && form.controls.confirmar.touched"
+            />
             @if (form.hasError('noCoinciden') && form.controls.confirmar.touched) {
               <p class="error">Las contraseñas no coinciden.</p>
             }
           </div>
 
-          <app-turnstile [siteKey]="siteKey" [tema]="theme.tema()" accion="registro" (token)="captcha.set($event)" />
-          @if (error(); as e) { <p class="alerta" role="alert">{{ e }}</p> }
+          <app-turnstile
+            [siteKey]="siteKey"
+            [tema]="theme.tema()"
+            accion="registro"
+            (token)="captcha.set($event)"
+          />
+          @if (error(); as e) {
+            <p class="alerta" role="alert">{{ e }}</p>
+          }
 
           <button class="btn btn-primary btn-ancho" type="submit" [disabled]="cargando()">
             {{ cargando() ? 'Creando cuenta…' : 'Crear cuenta' }}
@@ -87,7 +127,9 @@ export class Registro {
     },
     { validators: coinciden('password', 'confirmar') },
   );
-  private readonly valorPassword = toSignal(this.form.controls.password.valueChanges, { initialValue: '' });
+  private readonly valorPassword = toSignal(this.form.controls.password.valueChanges, {
+    initialValue: '',
+  });
   protected readonly reglas = computed(() => reglasPassword(this.valorPassword()));
 
   protected invalido(c: 'nombre' | 'email' | 'password') {
@@ -103,7 +145,12 @@ export class Registro {
 
     this.cargando.set(true);
     const { nombre, email, password } = this.form.getRawValue();
-    const error = await this.auth.registrar(nombre.trim(), email.trim().toLowerCase(), password, token);
+    const error = await this.auth.registrar(
+      nombre.trim(),
+      email.trim().toLowerCase(),
+      password,
+      token,
+    );
     this.cargando.set(false);
 
     if (error) {

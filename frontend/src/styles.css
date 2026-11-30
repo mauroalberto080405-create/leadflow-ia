@@ -150,3 +150,41 @@ a {
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn { transition: none; }
 }
+
+/* ---------- Etiquetas (badges) del panel ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--bg-alt);
+  color: var(--muted);
+}
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge-caliente { background: #fde7e4; color: #b42318; }
+.badge-tibio { background: #fdf3d8; color: #8a6100; }
+.badge-frio { background: #e3eefc; color: #1f5fa8; }
+.badge-nuevo { background: var(--verde-100); color: var(--accent); }
+.badge-contactado { background: #e3eefc; color: #1f5fa8; }
+.badge-visita { background: #f1e6fb; color: #6d3aa3; }
+.badge-cerrado { background: #dcf3e4; color: #17693a; }
+.badge-perdido { background: #eeeeee; color: #5f5f5f; }
+:root[data-theme='dark'] .badge-caliente { background: #4a1f1b; color: #ffb4a9; }
+:root[data-theme='dark'] .badge-tibio { background: #46380f; color: #f5d27a; }
+:root[data-theme='dark'] .badge-frio { background: #16314f; color: #a9cbf5; }
+:root[data-theme='dark'] .badge-contactado { background: #16314f; color: #a9cbf5; }
+:root[data-theme='dark'] .badge-visita { background: #35224a; color: #d6b6f5; }
+:root[data-theme='dark'] .badge-cerrado { background: #173d26; color: #9ee0b5; }
+:root[data-theme='dark'] .badge-perdido { background: #2c2c2c; color: #bdbdbd; }
+
+/* Tarjeta genérica del panel */
+.panel-tarjeta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}

@@ -13,6 +13,16 @@ export const PANEL_ROUTES: Routes = [
         title: 'Dashboard · LeadFlow',
         loadComponent: () => import('./dashboard').then((m) => m.Dashboard),
       },
+      {
+        path: 'leads',
+        title: 'Leads · LeadFlow',
+        loadComponent: () => import('./leads-lista').then((m) => m.LeadsLista),
+      },
+      {
+        path: 'leads/:id',
+        title: 'Detalle del lead · LeadFlow',
+        loadComponent: () => import('./lead-detalle').then((m) => m.LeadDetalle),
+      },
     ],
   },
 ];

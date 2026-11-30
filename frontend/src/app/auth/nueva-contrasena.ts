@@ -26,13 +26,21 @@ import { coinciden, passwordFuerte, reglasPassword } from './validadores';
           <p class="pie-form"><a routerLink="/recuperar">Recuperar contraseña</a></p>
         }
         @case ('listo') {
-          <div class="exito" role="status"><strong>¡Contraseña actualizada!</strong> Te llevamos al panel…</div>
+          <div class="exito" role="status">
+            <strong>¡Contraseña actualizada!</strong> Te llevamos al panel…
+          </div>
         }
         @default {
           <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
             <div class="campo">
               <label for="password">Nueva contraseña</label>
-              <input id="password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="reglas" />
+              <input
+                id="password"
+                type="password"
+                formControlName="password"
+                autocomplete="new-password"
+                aria-describedby="reglas"
+              />
               <ul id="reglas" class="reglas">
                 <li [class.ok]="reglas().largo">8+ caracteres</li>
                 <li [class.ok]="reglas().mayuscula">Una mayúscula</li>
@@ -42,13 +50,22 @@ import { coinciden, passwordFuerte, reglasPassword } from './validadores';
             </div>
             <div class="campo">
               <label for="confirmar">Repite la contraseña</label>
-              <input id="confirmar" type="password" formControlName="confirmar" autocomplete="new-password"
-                [attr.aria-invalid]="form.hasError('noCoinciden') && form.controls.confirmar.touched" />
+              <input
+                id="confirmar"
+                type="password"
+                formControlName="confirmar"
+                autocomplete="new-password"
+                [attr.aria-invalid]="
+                  form.hasError('noCoinciden') && form.controls.confirmar.touched
+                "
+              />
               @if (form.hasError('noCoinciden') && form.controls.confirmar.touched) {
                 <p class="error">Las contraseñas no coinciden.</p>
               }
             </div>
-            @if (error(); as e) { <p class="alerta" role="alert">{{ e }}</p> }
+            @if (error(); as e) {
+              <p class="alerta" role="alert">{{ e }}</p>
+            }
             <button class="btn btn-primary btn-ancho" type="submit" [disabled]="cargando()">
               {{ cargando() ? 'Guardando…' : 'Guardar contraseña' }}
             </button>
@@ -73,11 +90,15 @@ export class NuevaContrasena {
     },
     { validators: coinciden('password', 'confirmar') },
   );
-  private readonly valorPassword = toSignal(this.form.controls.password.valueChanges, { initialValue: '' });
+  private readonly valorPassword = toSignal(this.form.controls.password.valueChanges, {
+    initialValue: '',
+  });
   protected readonly reglas = computed(() => reglasPassword(this.valorPassword()));
 
   constructor() {
-    this.auth.listo.then(() => this.estado.set(this.auth.autenticado() ? 'formulario' : 'invalido'));
+    this.auth.listo.then(() =>
+      this.estado.set(this.auth.autenticado() ? 'formulario' : 'invalido'),
+    );
   }
 
   protected async guardar() {

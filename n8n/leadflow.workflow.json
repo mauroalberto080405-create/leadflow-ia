@@ -180,6 +180,7 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput",
       "parameters": {
         "promptType": "define",
         "text": "=Datos del lead:\n- Nombre: {{ $('Validar datos').item.json.lead.nombre }}\n- Presupuesto: {{ $('Validar datos').item.json.lead.presupuesto }}\n- Teléfono válido: sí\n- Origen: {{ $('Validar datos').item.json.lead.origen }}\n- Mensaje del cliente (entre triples comillas): \"\"\"{{ $('Validar datos').item.json.lead.mensaje || '(vacío)' }}\"\"\"",
@@ -204,10 +205,10 @@
         480
       ],
       "parameters": {
-        "modelName": "models/gemini-3.5-flash",
+        "modelName": "={{ $env.GEMINI_MODEL || 'models/gemini-3.5-flash-lite' }}",
         "options": {
           "temperature": 0.2,
-          "maxOutputTokens": 1024
+          "maxOutputTokens": 2048
         }
       },
       "credentials": {
@@ -237,7 +238,7 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        1460,
+        1500,
         260
       ],
       "parameters": {
@@ -270,19 +271,19 @@
             },
             {
               "fieldId": "temperatura",
-              "fieldValue": "={{ $('Clasificar con IA').item.json.output.temperatura }}"
+              "fieldValue": "={{ $('Clasificación').item.json.ia.temperatura }}"
             },
             {
               "fieldId": "puntaje",
-              "fieldValue": "={{ Math.round($('Clasificar con IA').item.json.output.puntaje) }}"
+              "fieldValue": "={{ Math.round($('Clasificación').item.json.ia.puntaje) }}"
             },
             {
               "fieldId": "motivo_ia",
-              "fieldValue": "={{ $('Clasificar con IA').item.json.output.motivo }}"
+              "fieldValue": "={{ $('Clasificación').item.json.ia.motivo }}"
             },
             {
               "fieldId": "respuesta_ia",
-              "fieldValue": "={{ $('Clasificar con IA').item.json.output.respuesta_sugerida }}"
+              "fieldValue": "={{ $('Clasificación').item.json.ia.respuesta_sugerida }}"
             }
           ]
         }
@@ -325,7 +326,7 @@
         "toEmail": "={{ $('Validar datos').item.json.lead.email }}",
         "subject": "=Gracias por escribirnos, {{ $('Validar datos').item.json.lead.nombre.split(' ')[0] }} · Altos del Valle",
         "emailFormat": "html",
-        "html": "=<div style=\"margin:0;padding:24px 12px;background:#E9E1D3;font-family:Segoe UI,Arial,sans-serif;\"><div style=\"max-width:520px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;\"><div style=\"background:#1F5135;padding:24px;text-align:center;\"><div style=\"font-family:Georgia,serif;font-size:24px;color:#fff;\">Altos del Valle</div><div style=\"font-size:11px;letter-spacing:2px;color:#C9A227;text-transform:uppercase;margin-top:4px;\">Lotes campestres</div></div><div style=\"padding:28px;color:#2b2b2b;font-size:15px;line-height:1.6;\">{{ $('Clasificar con IA').item.json.output.respuesta_sugerida.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\n/g,'<br>') }}</div><div style=\"background:#f6f2ea;padding:14px;text-align:center;font-size:12px;color:#888;\">Recibiste este correo porque escribiste en el formulario de Altos del Valle · Proyecto ficticio de demostración</div></div></div>",
+        "html": "=<div style=\"margin:0;padding:24px 12px;background:#E9E1D3;font-family:Segoe UI,Arial,sans-serif;\"><div style=\"max-width:520px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;\"><div style=\"background:#1F5135;padding:24px;text-align:center;\"><div style=\"font-family:Georgia,serif;font-size:24px;color:#fff;\">Altos del Valle</div><div style=\"font-size:11px;letter-spacing:2px;color:#C9A227;text-transform:uppercase;margin-top:4px;\">Lotes campestres</div></div><div style=\"padding:28px;color:#2b2b2b;font-size:15px;line-height:1.6;\">{{ $('Clasificación').item.json.ia.respuesta_sugerida.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\n/g,'<br>') }}</div><div style=\"background:#f6f2ea;padding:14px;text-align:center;font-size:12px;color:#888;\">Recibiste este correo porque escribiste en el formulario de Altos del Valle · Proyecto ficticio de demostración</div></div></div>",
         "options": {
           "appendAttribution": false
         }
@@ -357,7 +358,7 @@
           "conditions": [
             {
               "id": "c3",
-              "leftValue": "={{ $('Clasificar con IA').item.json.output.temperatura }}",
+              "leftValue": "={{ $('Clasificación').item.json.ia.temperatura }}",
               "rightValue": "caliente",
               "operator": {
                 "type": "string",
@@ -381,7 +382,7 @@
       ],
       "parameters": {
         "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
-        "text": "=🔥 <b>Lead CALIENTE</b> ({{ $('Clasificar con IA').item.json.output.puntaje }}/100)\n\n👤 {{ String($('Validar datos').item.json.lead.nombre).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}\n📱 {{ $('Validar datos').item.json.lead.telefono }}\n💰 Presupuesto: {{ String($('Validar datos').item.json.lead.presupuesto).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}\n📣 Origen: {{ String($('Validar datos').item.json.lead.origen).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}\n\n🤖 <i>{{ String($('Clasificar con IA').item.json.output.motivo).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}</i>\n\n👉 <a href=\"{{ $env.PANEL_URL }}/panel/leads/{{ $('Guardar en Supabase').item.json.id }}\">Ver en el panel</a>",
+        "text": "=🔥 <b>Lead CALIENTE</b> ({{ $('Clasificación').item.json.ia.puntaje }}/100)\n\n👤 {{ String($('Validar datos').item.json.lead.nombre).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}\n📱 {{ $('Validar datos').item.json.lead.telefono }}\n💰 Presupuesto: {{ String($('Validar datos').item.json.lead.presupuesto).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}\n📣 Origen: {{ String($('Validar datos').item.json.lead.origen).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}\n\n🤖 <i>{{ String($('Clasificación').item.json.ia.motivo).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }}</i>\n\n👉 <a href=\"{{ $env.PANEL_URL }}/panel/leads/{{ $('Guardar en Supabase').item.json.id }}\">Ver en el panel</a>",
         "additionalFields": {
           "appendAttribution": false,
           "disable_web_page_preview": true,
@@ -425,9 +426,9 @@
             "telefono": "={{ $('Validar datos').item.json.lead.telefono }}",
             "presupuesto": "={{ $('Validar datos').item.json.lead.presupuesto }}",
             "origen": "={{ $('Validar datos').item.json.lead.origen }}",
-            "temperatura": "={{ $('Clasificar con IA').item.json.output.temperatura }}",
-            "puntaje": "={{ $('Clasificar con IA').item.json.output.puntaje }}",
-            "motivo": "={{ $('Clasificar con IA').item.json.output.motivo }}",
+            "temperatura": "={{ $('Clasificación').item.json.ia.temperatura }}",
+            "puntaje": "={{ $('Clasificación').item.json.ia.puntaje }}",
+            "motivo": "={{ $('Clasificación').item.json.ia.motivo }}",
             "id": "={{ $('Guardar en Supabase').item.json.id }}"
           },
           "matchingColumns": [],
@@ -534,6 +535,30 @@
           "name": "LeadFlow · Google Sheets"
         }
       }
+    },
+    {
+      "id": "n17",
+      "name": "Clasificación",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1300,
+        260
+      ],
+      "notes": "Une los dos caminos: la clasificación de la IA o, si la IA falló, una por defecto para no perder el lead.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "ia",
+              "type": "object",
+              "value": "={{ $json.output ?? { temperatura: null, puntaje: null, motivo: 'La IA no estuvo disponible; revisar y clasificar manualmente.', respuesta_sugerida: 'Hola ' + $('Validar datos').item.json.lead.nombre.split(' ')[0] + ',\\n\\nGracias por escribirnos sobre Altos del Valle. Recibimos tu mensaje y un asesor se pondrá en contacto contigo muy pronto para ayudarte.\\n\\nEquipo Altos del Valle' } }}"
+            }
+          ]
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -629,6 +654,24 @@
       ]
     },
     "Clasificar con IA": {
+      "main": [
+        [
+          {
+            "node": "Clasificación",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clasificación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificación": {
       "main": [
         [
           {

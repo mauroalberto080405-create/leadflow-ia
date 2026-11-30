@@ -1,0 +1,102 @@
+<a routerLink="/panel/leads" class="volver">← Volver a leads</a>
+
+@if (lead.isLoading() && !lead.value()) {
+  <p class="cargando">Cargando lead…</p>
+} @else if (lead.error()) {
+  <p class="alerta" role="alert">No se pudo cargar el lead.</p>
+} @else if (!lead.value()) {
+  <p class="alerta" role="alert">Este lead no existe o no tienes acceso.</p>
+} @else {
+  @let l = lead.value()!;
+
+  <header class="cabecera">
+    <div>
+      <h1>{{ l.nombre }}</h1>
+      <p class="sub">
+        Recibido el {{ l.creado_en | date: "d 'de' MMMM yyyy, HH:mm" : '-0500' : 'es' }} ·
+        {{ etiquetaOrigen[l.origen] }}
+      </p>
+    </div>
+    <span [class]="'badge badge-' + l.estado + ' estado-grande'">{{ etiquetaEstado[l.estado] }}</span>
+  </header>
+
+  <div class="rejilla">
+    <!-- Columna principal -->
+    <div class="columna">
+      <section class="panel-tarjeta bloque">
+        <h2>Datos de contacto</h2>
+        <dl class="datos">
+          <dt>Correo</dt>
+          <dd><a [href]="'mailto:' + l.email">{{ l.email }}</a></dd>
+          <dt>Teléfono</dt>
+          <dd>
+            {{ l.telefono ?? '—' }}
+            @if (whatsapp(); as wa) {
+              <a class="wa" [href]="wa" target="_blank" rel="noopener">WhatsApp ↗</a>
+            }
+          </dd>
+          <dt>Presupuesto</dt>
+          <dd>{{ l.presupuesto ?? '—' }}</dd>
+          <dt>Mensaje</dt>
+          <dd class="mensaje">{{ l.mensaje || '(sin mensaje)' }}</dd>
+        </dl>
+      </section>
+
+      <section class="panel-tarjeta bloque">
+        <h2>Clasificación de la IA</h2>
+        @if (l.temperatura) {
+          <div class="ia">
+            <span [class]="'badge badge-' + l.temperatura + ' estado-grande'">{{ l.temperatura }}</span>
+            <div class="puntaje" role="img" [attr.aria-label]="'Puntaje ' + l.puntaje + ' de 100'">
+              <div class="puntaje-barra" [class]="'puntaje-barra barra-' + l.temperatura" [style.width.%]="l.puntaje"></div>
+            </div>
+            <strong class="puntaje-num">{{ l.puntaje }}/100</strong>
+          </div>
+          <p class="motivo">{{ l.motivo_ia }}</p>
+        } @else {
+          <p class="sub">Este lead no fue clasificado.</p>
+        }
+      </section>
+
+      <section class="panel-tarjeta bloque">
+        <h2>Respuesta enviada por correo</h2>
+        <blockquote class="respuesta">{{ l.respuesta_ia || '(no se envió respuesta)' }}</blockquote>
+        <p class="nota">Redactada por Gemini y enviada automáticamente por n8n desde Gmail.</p>
+      </section>
+    </div>
+
+    <!-- Columna lateral -->
+    <aside class="columna">
+      <section class="panel-tarjeta bloque">
+        <h2>Cambiar estado</h2>
+        <label class="sr-only" for="nuevo-estado">Nuevo estado</label>
+        <select id="nuevo-estado" [value]="estadoElegido() ?? l.estado" (change)="estadoElegido.set($any($event.target).value)">
+          @for (e of estados; track e) {
+            <option [value]="e">{{ etiquetaEstado[e] }}</option>
+          }
+        </select>
+        <button type="button" class="btn btn-primary guardar" (click)="guardarEstado()" [disabled]="!hayCambio() || guardando()">
+          {{ guardando() ? 'Guardando…' : 'Guardar' }}
+        </button>
+        @if (mensaje(); as m) {
+          <p [class]="m.tipo === 'ok' ? 'ok' : 'alerta'" role="status">{{ m.texto }}</p>
+        }
+      </section>
+
+      <section class="panel-tarjeta bloque">
+        <h2>Historial</h2>
+        <ol class="linea-tiempo">
+          @for (h of historial.value() ?? []; track h.id) {
+            <li>
+              <span [class]="'badge badge-' + h.estado">{{ etiquetaEstado[h.estado] }}</span>
+              <span class="quien">{{ quien(h.cambiado_por) }}</span>
+              <time [attr.datetime]="h.cambiado_en">{{ h.cambiado_en | date: 'dd/MM/yy HH:mm' : '-0500' }}</time>
+            </li>
+          } @empty {
+            <li class="sub">Sin cambios registrados.</li>
+          }
+        </ol>
+      </section>
+    </aside>
+  </div>
+}

@@ -1,0 +1,49 @@
+<header class="cabecera">
+  <div>
+    <h1>Hola, {{ nombre() }}</h1>
+    <p class="sub">Resumen de los leads captados por la landing y clasificados por la IA.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/panel/leads">Ver todos los leads →</a>
+</header>
+
+@if (datos.error()) {
+  <p class="alerta" role="alert">No se pudieron cargar las métricas. Recarga la página.</p>
+} @else {
+  <section class="tarjetas" [class.cargando]="datos.isLoading()" aria-label="Métricas principales">
+    <article class="panel-tarjeta tarjeta">
+      <p class="etiqueta">Leads hoy</p>
+      <p class="valor">{{ m().hoy }}</p>
+      <p class="detalle">{{ m().total }} en total</p>
+    </article>
+    <article class="panel-tarjeta tarjeta destacada">
+      <p class="etiqueta">🔥 Calientes</p>
+      <p class="valor">{{ m().calientes }}</p>
+      <p class="detalle">{{ m().porcentajeCalientes }}% del total</p>
+    </article>
+    <article class="panel-tarjeta tarjeta">
+      <p class="etiqueta">Por contactar</p>
+      <p class="valor">{{ m().porEstado.nuevo }}</p>
+      <p class="detalle">en estado "Nuevo"</p>
+    </article>
+    <article class="panel-tarjeta tarjeta">
+      <p class="etiqueta">Tasa de conversión</p>
+      <p class="valor">{{ m().tasaConversion }}%</p>
+      <p class="detalle">{{ m().porEstado.cerrado }} cerrados</p>
+    </article>
+  </section>
+
+  <section class="graficos">
+    <article class="panel-tarjeta grafico ancho">
+      <h2>Leads por día <span>(últimos 14 días)</span></h2>
+      <div class="lienzo"><canvas #dias role="img" aria-label="Gráfico de barras: leads por día"></canvas></div>
+    </article>
+    <article class="panel-tarjeta grafico">
+      <h2>Por temperatura</h2>
+      <div class="lienzo"><canvas #temperatura role="img" aria-label="Gráfico circular: leads por temperatura"></canvas></div>
+    </article>
+    <article class="panel-tarjeta grafico">
+      <h2>Por origen</h2>
+      <div class="lienzo"><canvas #origen role="img" aria-label="Gráfico de barras: leads por origen"></canvas></div>
+    </article>
+  </section>
+}
