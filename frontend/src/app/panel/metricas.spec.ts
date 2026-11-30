@@ -5,7 +5,12 @@ const AHORA = new Date('2026-11-29T20:00:00-05:00');
 type T = 'caliente' | 'tibio' | 'frio' | null;
 type O = 'landing' | 'meta_ads' | 'whatsapp';
 type E = 'nuevo' | 'contactado' | 'visita' | 'cerrado' | 'perdido';
-const lead = (creado_en: string, temperatura: T, origen: O, estado: E) => ({ creado_en, temperatura, origen, estado });
+const lead = (creado_en: string, temperatura: T, origen: O, estado: E) => ({
+  creado_en,
+  temperatura,
+  origen,
+  estado,
+});
 
 describe('diaLima', () => {
   it('usa el día de Lima, no el UTC', () => {

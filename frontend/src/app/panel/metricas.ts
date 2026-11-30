@@ -20,18 +20,26 @@ export function diaLima(fecha: Date | string): string {
   return new Date(d.getTime() - 5 * 3600_000).toISOString().slice(0, 10);
 }
 
-const porcentaje = (parte: number, total: number) => (total ? Math.round((parte / total) * 1000) / 10 : 0);
+const porcentaje = (parte: number, total: number) =>
+  total ? Math.round((parte / total) * 1000) / 10 : 0;
 
 /** Calcula todas las métricas del dashboard. Función pura: fácil de probar. */
 export function calcularMetricas(leads: LeadResumen[], ahora = new Date(), dias = 14): Metricas {
   const hoy = diaLima(ahora);
 
   const porDiaMapa = new Map<string, number>();
-  for (let i = dias - 1; i >= 0; i--) porDiaMapa.set(diaLima(new Date(ahora.getTime() - i * 86_400_000)), 0);
+  for (let i = dias - 1; i >= 0; i--)
+    porDiaMapa.set(diaLima(new Date(ahora.getTime() - i * 86_400_000)), 0);
 
   const porTemperatura: Record<Temperatura, number> = { caliente: 0, tibio: 0, frio: 0 };
   const porOrigen: Record<Origen, number> = { landing: 0, meta_ads: 0, whatsapp: 0 };
-  const porEstado: Record<Estado, number> = { nuevo: 0, contactado: 0, visita: 0, cerrado: 0, perdido: 0 };
+  const porEstado: Record<Estado, number> = {
+    nuevo: 0,
+    contactado: 0,
+    visita: 0,
+    cerrado: 0,
+    perdido: 0,
+  };
   let hoyCuenta = 0;
 
   for (const l of leads) {

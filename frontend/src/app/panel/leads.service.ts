@@ -37,10 +37,21 @@ export interface Filtros {
   hasta: string; // yyyy-mm-dd
 }
 
-export const FILTROS_VACIOS: Filtros = { busqueda: '', temperatura: '', origen: '', estado: '', desde: '', hasta: '' };
+export const FILTROS_VACIOS: Filtros = {
+  busqueda: '',
+  temperatura: '',
+  origen: '',
+  estado: '',
+  desde: '',
+  hasta: '',
+};
 
 export const ESTADOS: Estado[] = ['nuevo', 'contactado', 'visita', 'cerrado', 'perdido'];
-export const ETIQUETA_ORIGEN: Record<Origen, string> = { landing: 'Landing', meta_ads: 'Meta Ads', whatsapp: 'WhatsApp' };
+export const ETIQUETA_ORIGEN: Record<Origen, string> = {
+  landing: 'Landing',
+  meta_ads: 'Meta Ads',
+  whatsapp: 'WhatsApp',
+};
 export const ETIQUETA_ESTADO: Record<Estado, string> = {
   nuevo: 'Nuevo',
   contactado: 'Contactado',
@@ -54,8 +65,15 @@ export const ETIQUETA_ESTADO: Record<Estado, string> = {
 export class LeadsService {
   private readonly supabase = inject(SUPABASE);
 
-  async listar(f: Filtros, pagina: number, porPagina: number): Promise<{ leads: Lead[]; total: number }> {
-    let q = this.supabase.from('leads').select('*', { count: 'exact' }).order('creado_en', { ascending: false });
+  async listar(
+    f: Filtros,
+    pagina: number,
+    porPagina: number,
+  ): Promise<{ leads: Lead[]; total: number }> {
+    let q = this.supabase
+      .from('leads')
+      .select('*', { count: 'exact' })
+      .order('creado_en', { ascending: false });
 
     if (f.temperatura) q = q.eq('temperatura', f.temperatura);
     if (f.origen) q = q.eq('origen', f.origen);
@@ -72,7 +90,11 @@ export class LeadsService {
   }
 
   async obtener(id: string): Promise<Lead | null> {
-    const { data, error } = await this.supabase.from('leads').select('*').eq('id', id).maybeSingle();
+    const { data, error } = await this.supabase
+      .from('leads')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
     if (error) throw error;
     return data as Lead | null;
   }

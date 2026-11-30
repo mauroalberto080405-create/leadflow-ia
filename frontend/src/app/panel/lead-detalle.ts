@@ -1,5 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, resource, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  resource,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { ESTADOS, ETIQUETA_ESTADO, ETIQUETA_ORIGEN, Estado, LeadsService } from './leads.service';
@@ -62,7 +70,10 @@ export class LeadDetalle {
       this.estadoElegido.set(null);
       this.mensaje.set({ tipo: 'ok', texto: `Estado actualizado a "${ETIQUETA_ESTADO[estado]}".` });
     } catch {
-      this.mensaje.set({ tipo: 'error', texto: 'No se pudo actualizar el estado. Inténtalo de nuevo.' });
+      this.mensaje.set({
+        tipo: 'error',
+        texto: 'No se pudo actualizar el estado. Inténtalo de nuevo.',
+      });
     } finally {
       this.guardando.set(false);
     }

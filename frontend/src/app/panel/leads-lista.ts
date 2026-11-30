@@ -1,5 +1,12 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  resource,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ESTADOS,
@@ -38,10 +45,15 @@ export class LeadsLista {
 
   protected readonly leads = computed(() => this.datos.value()?.leads ?? []);
   protected readonly total = computed(() => this.datos.value()?.total ?? 0);
-  protected readonly totalPaginas = computed(() => Math.max(1, Math.ceil(this.total() / POR_PAGINA)));
+  protected readonly totalPaginas = computed(() =>
+    Math.max(1, Math.ceil(this.total() / POR_PAGINA)),
+  );
   protected readonly rango = computed(() => {
     const inicio = (this.pagina() - 1) * POR_PAGINA + 1;
-    return { inicio: this.total() ? inicio : 0, fin: Math.min(inicio + POR_PAGINA - 1, this.total()) };
+    return {
+      inicio: this.total() ? inicio : 0,
+      fin: Math.min(inicio + POR_PAGINA - 1, this.total()),
+    };
   });
   protected readonly hayFiltros = computed(() =>
     Object.entries(this.filtros()).some(([, v]) => v !== ''),

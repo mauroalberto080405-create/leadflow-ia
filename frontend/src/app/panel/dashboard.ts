@@ -27,7 +27,16 @@ import { LeadsService } from './leads.service';
 import { calcularMetricas } from './metricas';
 
 // Registro explícito: solo se empaqueta lo que se usa de Chart.js (tree-shaking).
-Chart.register(BarController, BarElement, DoughnutController, ArcElement, CategoryScale, LinearScale, Tooltip, Legend);
+Chart.register(
+  BarController,
+  BarElement,
+  DoughnutController,
+  ArcElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+);
 
 @Component({
   selector: 'app-dashboard',
@@ -43,7 +52,9 @@ export class Dashboard implements OnDestroy {
 
   protected readonly nombre = computed(() => {
     const u = this.auth.usuario();
-    const nombre = (u?.user_metadata?.['nombre'] ?? u?.user_metadata?.['full_name'] ?? '') as string;
+    const nombre = (u?.user_metadata?.['nombre'] ??
+      u?.user_metadata?.['full_name'] ??
+      '') as string;
     return nombre.split(' ')[0] || u?.email?.split('@')[0] || 'equipo';
   });
 
@@ -90,7 +101,14 @@ export class Dashboard implements OnDestroy {
         type: 'bar',
         data: {
           labels: m.porDia.map((x) => fmtDia(x.dia)),
-          datasets: [{ label: 'Leads', data: m.porDia.map((x) => x.cantidad), backgroundColor: color('--accent'), borderRadius: 6 }],
+          datasets: [
+            {
+              label: 'Leads',
+              data: m.porDia.map((x) => x.cantidad),
+              backgroundColor: color('--accent'),
+              borderRadius: 6,
+            },
+          ],
         },
         options: {
           responsive: true,
@@ -115,7 +133,12 @@ export class Dashboard implements OnDestroy {
             },
           ],
         },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: { legend: { position: 'bottom' } },
+        },
       }),
       new Chart(lienzoOrigen, {
         type: 'bar',
