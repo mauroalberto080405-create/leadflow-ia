@@ -1,0 +1,77 @@
+name: Deploy a GitHub Pages
+
+# Publica el frontend en https://<usuario>.github.io/leadflow-ia/
+# La URL del webhook de n8n (túnel público) se toma, en este orden, de:
+#   1) el campo "webhook_url" al lanzarlo a mano (Actions → Deploy → Run workflow)
+#   2) la variable del repositorio LEAD_WEBHOOK_URL
+# Si no hay ninguna, el formulario muestra un aviso de "demo pública sin backend".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      webhook_url:
+        description: 'URL pública del webhook de n8n (p. ej. https://xxxx.trycloudflare.com/webhook/lead)'
+        required: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Configurar URL del webhook
+        env:
+          URL_INPUT: ${{ github.event.inputs.webhook_url }}
+          URL_VAR: ${{ vars.LEAD_WEBHOOK_URL }}
+        run: |
+          URL="${URL_INPUT:-$URL_VAR}"
+          if [ -n "$URL" ]; then
+            case "$URL" in https://*) ;; *) echo "La URL debe empezar con https://"; exit 1 ;; esac
+            sed -i "s#__LEAD_WEBHOOK_URL__#${URL}#" src/environments/environment.ts
+            echo "Webhook configurado"
+          else
+            echo "Sin webhook: el formulario mostrará el aviso de demo pública"
+          fi
+
+      - name: Build para GitHub Pages
+        run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+
+      # Pages no sabe de rutas de Angular: 404.html = index.html hace que /panel, /login… funcionen al recargar
+      - name: Fallback SPA
+        run: cp dist/leadflow-frontend/browser/index.html dist/leadflow-frontend/browser/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist/leadflow-frontend/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

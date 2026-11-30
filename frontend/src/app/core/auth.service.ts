@@ -31,7 +31,8 @@ export function mensajeError(
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly supabase = inject(SUPABASE);
-  private readonly origen = inject(DOCUMENT).location.origin;
+  /** URL base de la app (respeta <base href>, p. ej. /leadflow-ia/ en GitHub Pages). Termina en '/'. */
+  private readonly base = new URL('.', inject(DOCUMENT).baseURI).href;
 
   readonly sesion = signal<Session | null>(null);
   readonly usuario = computed(() => this.sesion()?.user ?? null);
@@ -63,7 +64,7 @@ export class AuthService {
     const { error } = await this.supabase.auth.signUp({
       email,
       password,
-      options: { captchaToken, data: { nombre }, emailRedirectTo: `${this.origen}/panel` },
+      options: { captchaToken, data: { nombre }, emailRedirectTo: `${this.base}panel` },
     });
     return error;
   }
@@ -71,7 +72,7 @@ export class AuthService {
   async continuarConGoogle() {
     const { error } = await this.supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${this.origen}/panel` },
+      options: { redirectTo: `${this.base}panel` },
     });
     return error; // si no hay error, el navegador ya se está yendo a Google
   }
@@ -79,7 +80,7 @@ export class AuthService {
   async recuperarPassword(email: string, captchaToken: string) {
     const { error } = await this.supabase.auth.resetPasswordForEmail(email, {
       captchaToken,
-      redirectTo: `${this.origen}/nueva-contrasena`,
+      redirectTo: `${this.base}nueva-contrasena`,
     });
     return error;
   }

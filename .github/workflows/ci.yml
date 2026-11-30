@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Tests y build (Angular)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tests unitarios (Vitest)
+        run: npx ng test --watch=false
+
+      - name: Build de producción
+        run: npx ng build
+
+  scripts:
+    name: Sintaxis de scripts (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Compilar scripts
+        run: python -m py_compile scripts/*.py
+      - name: Validar JSON de workflows n8n
+        run: for f in n8n/*.json; do python -m json.tool "$f" > /dev/null && echo "ok $f"; done

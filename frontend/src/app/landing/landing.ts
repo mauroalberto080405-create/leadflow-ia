@@ -8,7 +8,13 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { environment } from '../../environments/environment';
-import { LeadService, Presupuesto, normalizarTelefono, origenDesdeUtm } from '../core/lead.service';
+import {
+  DEMO_SIN_BACKEND,
+  LeadService,
+  Presupuesto,
+  normalizarTelefono,
+  origenDesdeUtm,
+} from '../core/lead.service';
 import { ThemeService } from '../core/theme.service';
 import { Reveal } from '../shared/reveal';
 import { Turnstile } from '../shared/turnstile/turnstile';
@@ -103,9 +109,11 @@ export class Landing {
       await this.router.navigate(['/gracias'], {
         state: { nombre: v.nombre.trim().split(' ')[0] },
       });
-    } catch {
+    } catch (e) {
       this.errorEnvio.set(
-        'No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo en unos segundos.',
+        e instanceof Error && e.message === DEMO_SIN_BACKEND
+          ? 'Esta es la demo pública: la automatización (n8n) solo está conectada durante las presentaciones. Mira el video del flujo completo en GitHub.'
+          : 'No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo en unos segundos.',
       );
       this.captcha()?.reiniciar(); // el token ya se usó: hace falta uno nuevo
     } finally {

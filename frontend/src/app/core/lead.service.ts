@@ -35,11 +35,17 @@ export function origenDesdeUtm(utmSource: string | null): Origen {
   return 'landing';
 }
 
+export const DEMO_SIN_BACKEND = 'demo-sin-backend';
+
+/** En la demo pública, n8n solo está conectado durante las presentaciones (túnel). */
+export const demoConectada = () => !environment.leadWebhookUrl.startsWith('__');
+
 @Injectable({ providedIn: 'root' })
 export class LeadService {
   private readonly http = inject(HttpClient);
 
   enviar(lead: NuevoLead): Promise<{ ok: boolean }> {
+    if (!demoConectada()) return Promise.reject(new Error(DEMO_SIN_BACKEND));
     return firstValueFrom(this.http.post<{ ok: boolean }>(environment.leadWebhookUrl, lead));
   }
 }

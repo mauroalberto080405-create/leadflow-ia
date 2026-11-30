@@ -5,5 +5,6 @@ export const environment = {
   supabaseUrl: 'https://jznisuhrujvtnfvxwzug.supabase.co',
   supabasePublishableKey: 'sb_publishable_ZXvocagFNv8ZgnTVBF9cGQ_mnOtnUsH',
   turnstileSiteKey: '0x4AAAAAAGY33nM3X-Io4ikV',
-  leadWebhookUrl: 'https://CAMBIAR-EN-FASE-6/webhook/lead',
+  // El workflow de deploy reemplaza este marcador por la URL pública de n8n (túnel) si está configurada.
+  leadWebhookUrl: '__LEAD_WEBHOOK_URL__',
 };
