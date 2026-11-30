@@ -1,0 +1,58 @@
+{
+  "name": "LeadFlow · Avisos de error",
+  "nodes": [
+    {
+      "id": "e1",
+      "name": "Error en LeadFlow",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e2",
+      "name": "Avisarme por correo",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "=LeadFlow IA <{{ $env.ALERTAS_EMAIL }}>",
+        "toEmail": "={{ $env.ALERTAS_EMAIL }}",
+        "subject": "=⚠️ LeadFlow: falló «{{ $json.workflow.name }}»",
+        "emailFormat": "html",
+        "html": "=<p><b>Nodo:</b> {{ $json.execution.lastNodeExecuted }}</p><p><b>Error:</b> {{ $json.execution.error.message }}</p><p><b>Ejecución:</b> {{ $json.execution.id }} — los datos del lead quedan guardados en esa ejecución de n8n para reprocesarlo.</p><p><a href=\"{{ $json.execution.url }}\">Abrir ejecución en n8n</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "CONFIGURAR",
+          "name": "LeadFlow · Gmail SMTP"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error en LeadFlow": {
+      "main": [
+        [
+          {
+            "node": "Avisarme por correo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
