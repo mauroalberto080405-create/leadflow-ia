@@ -1,0 +1,33 @@
+# n8n para LeadFlow IA
+# Arrancar desde la raíz del repo (lee las variables de ../.env):
+#   docker compose -f n8n/docker-compose.yml --env-file .env up -d
+# Panel: http://localhost:5678
+
+services:
+  n8n:
+    image: n8nio/n8n:2.48.4
+    container_name: leadflow-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-America/Lima}
+      TZ: ${GENERIC_TIMEZONE:-America/Lima}
+      # Cifra las credenciales guardadas en n8n. Si se pierde, hay que volver a crearlas.
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Falta N8N_ENCRYPTION_KEY en .env}
+      # URL pública de los webhooks (cámbiala por la del túnel de cloudflared para la demo)
+      WEBHOOK_URL: ${N8N_PUBLIC_URL:-http://localhost:5678/}
+      N8N_PUBLIC_API_DISABLED: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      # Permite leer $env.* en expresiones: así los secretos NO quedan dentro del workflow exportado
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?Falta TURNSTILE_SECRET_KEY en .env}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      ALERTAS_EMAIL: ${GMAIL_USER:-}
+      PANEL_URL: ${PANEL_URL:-http://localhost:4200}
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
