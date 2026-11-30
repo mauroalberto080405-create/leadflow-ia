@@ -6,7 +6,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { LeadService, Presupuesto, normalizarTelefono, origenDesdeUtm } from '../core/lead.service';
 import { ThemeService } from '../core/theme.service';
@@ -21,7 +21,7 @@ function telefonoPeruano(control: AbstractControl<string>): ValidationErrors | n
 
 @Component({
   selector: 'app-landing',
-  imports: [ReactiveFormsModule, Reveal, Turnstile],
+  imports: [ReactiveFormsModule, RouterLink, Reveal, Turnstile],
   templateUrl: './landing.html',
   styleUrl: './landing.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

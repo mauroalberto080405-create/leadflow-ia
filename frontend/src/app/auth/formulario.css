@@ -1,0 +1,35 @@
+/* Estilos compartidos por los formularios de login, registro, recuperar y nueva contraseña */
+form { display: grid; gap: 16px; }
+.campo { display: grid; gap: 6px; }
+.campo label { font-weight: 600; font-size: 14px; }
+.campo input {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.campo input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.campo [aria-invalid='true'] { border-color: var(--rojo); }
+.fila-label { display: flex; justify-content: space-between; align-items: baseline; }
+.fila-label a { font-size: 13px; }
+.error { margin: 0; color: var(--rojo); font-size: 13px; }
+.reglas { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; font-size: 13px; color: var(--muted); }
+.reglas li::before { content: '○ '; }
+.reglas li.ok { color: var(--accent); }
+.reglas li.ok::before { content: '✓ '; }
+.alerta { margin: 0; padding: 12px 14px; border-radius: 10px; font-size: 14px; background: color-mix(in srgb, var(--rojo) 12%, transparent); color: var(--rojo); }
+.exito { margin: 0; padding: 16px; border-radius: 12px; background: var(--verde-100); color: var(--text); }
+.exito strong { display: block; margin-bottom: 4px; color: var(--accent); }
+.btn-ancho { width: 100%; padding: 14px; font-size: 15px; }
+.separador { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 4px 0; }
+.separador::before, .separador::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.btn-google { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+.btn-google svg { width: 18px; height: 18px; }
+.pie-form { margin: 8px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
