@@ -32,7 +32,8 @@ function cargarTurnstile(): Promise<TurnstileApi> {
     script.src = SCRIPT_URL;
     script.async = true;
     script.defer = true;
-    script.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile no disponible')));
+    script.onload = () =>
+      window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile no disponible'));
     script.onerror = () => {
       cargaScript = null;
       reject(new Error('No se pudo cargar Turnstile'));
@@ -50,7 +51,11 @@ function cargarTurnstile(): Promise<TurnstileApi> {
 @Component({
   selector: 'app-turnstile',
   template: `<div #contenedor class="turnstile"></div>`,
-  styles: `.turnstile { min-height: 65px; }`,
+  styles: `
+    .turnstile {
+      min-height: 65px;
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Turnstile implements OnDestroy {

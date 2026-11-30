@@ -1,5 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { LeadService, Presupuesto, normalizarTelefono, origenDesdeUtm } from '../core/lead.service';
@@ -94,9 +100,13 @@ export class Landing {
         origen: origenDesdeUtm(this.ruta.snapshot.queryParamMap.get('utm_source')),
         turnstileToken: token,
       });
-      await this.router.navigate(['/gracias'], { state: { nombre: v.nombre.trim().split(' ')[0] } });
+      await this.router.navigate(['/gracias'], {
+        state: { nombre: v.nombre.trim().split(' ')[0] },
+      });
     } catch {
-      this.errorEnvio.set('No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo en unos segundos.');
+      this.errorEnvio.set(
+        'No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo en unos segundos.',
+      );
       this.captcha()?.reiniciar(); // el token ya se usó: hace falta uno nuevo
     } finally {
       this.enviando.set(false);

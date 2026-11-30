@@ -33,7 +33,9 @@ export class ThemeService {
     } catch {
       /* ignorar */
     }
-    const prefiereOscuro = this.document.defaultView?.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    const prefiereOscuro = this.document.defaultView?.matchMedia?.(
+      '(prefers-color-scheme: dark)',
+    ).matches;
     return prefiereOscuro ? 'dark' : 'light';
   }
 }
