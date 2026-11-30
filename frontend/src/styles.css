@@ -1,0 +1,152 @@
+/* =========================================================
+   Altos del Valle · tokens de diseño + base global
+   Paleta: verdes #1F5135 / #3E7C59, arena #E9E1D3, dorado #C9A227
+   ========================================================= */
+
+:root {
+  --verde-900: #1F5135;
+  --verde-600: #3E7C59;
+  --verde-100: #e3efe7;
+  --arena: #E9E1D3;
+  --dorado: #C9A227;
+  --rojo: #b3261e;
+
+  --bg: #faf8f4;
+  --bg-alt: #f2ede3;
+  --surface: #ffffff;
+  --text: #1d2a22;
+  --muted: #55665b;
+  --border: #e2dacb;
+  --primary: var(--verde-900);
+  --primary-hover: #173f29;
+  --on-primary: #ffffff;
+  --accent: var(--verde-600);
+  --shadow: 0 10px 30px -12px rgba(31, 81, 53, 0.25);
+  --shadow-sm: 0 2px 8px rgba(31, 81, 53, 0.08);
+
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --radius: 14px;
+  --container: 1120px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1913;
+  --bg-alt: #13221a;
+  --surface: #172a20;
+  --text: #ecebe4;
+  --muted: #a7b6ab;
+  --border: #284034;
+  --primary: #5fa37b;
+  --primary-hover: #74b78f;
+  --on-primary: #0e1913;
+  --accent: #8cc7a3;
+  --verde-100: #1d3527;
+  --rojo: #f2b8b5;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Foco visible y accesible en todo el sitio */
+:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: 600 15px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-sm); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-gold { background: var(--dorado); color: #1d1a0e; }
+.btn-gold:hover { background: #b8931f; }
+.btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
+
+/* Animación al hacer scroll (directiva appReveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn { transition: none; }
+}

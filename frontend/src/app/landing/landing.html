@@ -1,0 +1,254 @@
+<a class="saltar" href="#contacto">Saltar al formulario</a>
+
+<!-- ============ Cabecera ============ -->
+<header class="cabecera">
+  <div class="container cabecera-fila">
+    <a class="logo" href="#inicio" aria-label="Altos del Valle, inicio">
+      <img src="favicon.svg" alt="" width="34" height="34" />
+      <span>Altos del Valle</span>
+    </a>
+
+    <nav id="menu" class="menu" [class.abierto]="menuAbierto()" aria-label="Principal">
+      <a href="#beneficios" (click)="menuAbierto.set(false)">Beneficios</a>
+      <a href="#lotes" (click)="menuAbierto.set(false)">Lotes</a>
+      <a href="#preguntas" (click)="menuAbierto.set(false)">Preguntas</a>
+      <a class="btn btn-gold" href="#contacto" (click)="menuAbierto.set(false)">Quiero información</a>
+    </nav>
+
+    <div class="acciones">
+      <button
+        type="button"
+        class="icono-btn"
+        (click)="theme.alternar()"
+        [attr.aria-label]="theme.tema() === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'"
+      >
+        @if (theme.tema() === 'dark') {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" /></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
+        }
+      </button>
+      <button
+        type="button"
+        class="icono-btn hamburguesa"
+        (click)="menuAbierto.update((a) => !a)"
+        [attr.aria-expanded]="menuAbierto()"
+        aria-controls="menu"
+        aria-label="Abrir menú"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Hero ============ -->
+  <section id="inicio" class="hero">
+    <img
+      class="hero-img"
+      [src]="unsplash(hero.id, 1920)"
+      [srcset]="unsplash(hero.id, 800) + ' 800w, ' + unsplash(hero.id, 1400) + ' 1400w, ' + unsplash(hero.id, 1920) + ' 1920w'"
+      sizes="100vw"
+      [alt]="hero.alt"
+      fetchpriority="high"
+    />
+    <div class="hero-velo"></div>
+    <div class="container hero-contenido">
+      <p class="etiqueta">Lotes campestres</p>
+      <h1>Tu refugio en el campo empieza aquí</h1>
+      <p class="hero-texto">
+        Lotes rodeados de naturaleza para construir tu casa de campo, a tu ritmo y con asesoría personalizada.
+      </p>
+      <div class="hero-botones">
+        <a class="btn btn-gold" href="#contacto">Quiero información</a>
+        <a class="btn btn-ghost" href="#lotes">Ver lotes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Beneficios ============ -->
+  <section id="beneficios" class="seccion">
+    <div class="container">
+      <header class="seccion-cabecera" appReveal>
+        <p class="etiqueta">¿Por qué Altos del Valle?</p>
+        <h2>Vivir el campo, sin complicaciones</h2>
+      </header>
+      <div class="grid-beneficios">
+        @for (b of beneficios; track b.titulo) {
+          <article class="tarjeta beneficio" appReveal>
+            <span class="beneficio-icono" aria-hidden="true">
+              @switch (b.icono) {
+                @case ('hoja') {
+                  <svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z" /><path d="M5 19 13 11" /></svg>
+                }
+                @case ('regla') {
+                  <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2" /><path d="M7 7v4M11 7v3M15 7v4M19 7v3" /></svg>
+                }
+                @case ('mano') {
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5" /><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" /></svg>
+                }
+                @case ('mapa') {
+                  <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                }
+              }
+            </span>
+            <h3>{{ b.titulo }}</h3>
+            <p>{{ b.texto }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Galería de lotes ============ -->
+  <section id="lotes" class="seccion seccion-alt">
+    <div class="container">
+      <header class="seccion-cabecera" appReveal>
+        <p class="etiqueta">Galería</p>
+        <h2>Elige tu lote</h2>
+        <p class="seccion-sub">Seis ubicaciones con personalidad propia. Pide información sobre la que más te guste.</p>
+      </header>
+      <div class="grid-lotes">
+        @for (l of lotes; track l.id) {
+          <article class="tarjeta lote" appReveal>
+            <div class="lote-foto">
+              <img [src]="unsplash(l.id, 700)" [alt]="l.alt" loading="lazy" width="700" height="467" />
+              <span class="lote-area">{{ l.area }}</span>
+            </div>
+            <div class="lote-cuerpo">
+              <h3>{{ l.nombre }}</h3>
+              <p>{{ l.texto }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Preguntas frecuentes ============ -->
+  <section id="preguntas" class="seccion">
+    <div class="container estrecho">
+      <header class="seccion-cabecera" appReveal>
+        <p class="etiqueta">Preguntas frecuentes</p>
+        <h2>Resolvemos tus dudas</h2>
+      </header>
+      <div class="faq" appReveal>
+        @for (f of preguntas; track f.p; let primero = $first) {
+          <details [open]="primero">
+            <summary>{{ f.p }}</summary>
+            <p>{{ f.r }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contacto ============ -->
+  <section id="contacto" class="seccion contacto">
+    <div class="container contacto-grid">
+      <div class="contacto-texto" appReveal>
+        <p class="etiqueta">Contacto</p>
+        <h2>Conversemos sobre tu lote</h2>
+        <p>Completa el formulario y te responderemos por correo en minutos. Si quieres, también coordinamos una llamada o una visita.</p>
+        <ul class="lista-check">
+          <li>Respuesta inmediata a tu correo</li>
+          <li>Asesoría sin compromiso</li>
+          <li>Tus datos no se comparten con terceros</li>
+        </ul>
+      </div>
+
+      <form class="tarjeta formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate appReveal>
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" formControlName="nombre" autocomplete="name"
+            [attr.aria-invalid]="invalido('nombre')" aria-describedby="nombre-error" />
+          @if (invalido('nombre')) {
+            <p id="nombre-error" class="error">Escribe tu nombre (mínimo 2 letras).</p>
+          }
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input id="email" type="email" formControlName="email" autocomplete="email" inputmode="email"
+              [attr.aria-invalid]="invalido('email')" aria-describedby="email-error" />
+            @if (invalido('email')) {
+              <p id="email-error" class="error">Escribe un correo válido.</p>
+            }
+          </div>
+          <div class="campo">
+            <label for="telefono">Celular</label>
+            <input id="telefono" type="tel" formControlName="telefono" autocomplete="tel" inputmode="tel"
+              placeholder="987 654 321" [attr.aria-invalid]="invalido('telefono')" aria-describedby="telefono-error" />
+            @if (invalido('telefono')) {
+              <p id="telefono-error" class="error">Usa un celular peruano de 9 dígitos que empiece con 9.</p>
+            }
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="presupuesto">Presupuesto aproximado</label>
+          <select id="presupuesto" formControlName="presupuesto"
+            [attr.aria-invalid]="invalido('presupuesto')" aria-describedby="presupuesto-error">
+            <option value="" disabled>Selecciona una opción</option>
+            @for (p of presupuestos; track p.valor) {
+              <option [value]="p.valor">{{ p.texto }}</option>
+            }
+          </select>
+          @if (invalido('presupuesto')) {
+            <p id="presupuesto-error" class="error">Elige un rango de presupuesto.</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">¿En qué te podemos ayudar? <span class="opcional">(opcional)</span></label>
+          <textarea id="mensaje" formControlName="mensaje" rows="4" maxlength="1000"
+            placeholder="Ej.: Me interesa el Lote Mirador y quisiera agendar una visita."
+            aria-describedby="mensaje-contador"></textarea>
+          <p id="mensaje-contador" class="contador">{{ form.controls.mensaje.value.length }}/1000</p>
+        </div>
+
+        <!-- Honeypot: oculto para personas, los bots suelen rellenarlo -->
+        <div class="trampa" aria-hidden="true">
+          <label for="sitioWeb">No completes este campo</label>
+          <input id="sitioWeb" formControlName="sitioWeb" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <app-turnstile [siteKey]="siteKey" [tema]="theme.tema()" accion="lead" (token)="onToken($event)" />
+        @if (captchaPendiente()) {
+          <p class="error" role="alert">Confirma que no eres un robot.</p>
+        }
+
+        @if (errorEnvio(); as error) {
+          <p class="alerta" role="alert">{{ error }}</p>
+        }
+
+        <button class="btn btn-primary enviar" type="submit" [disabled]="enviando()">
+          {{ enviando() ? 'Enviando…' : 'Enviar mensaje' }}
+        </button>
+        <p class="legal">Al enviar aceptas que te contactemos sobre Altos del Valle. Proyecto ficticio de demostración.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Pie ============ -->
+<footer class="pie">
+  <div class="container pie-grid">
+    <div>
+      <p class="logo"><img src="favicon.svg" alt="" width="28" height="28" /> Altos del Valle</p>
+      <p class="pie-texto">Proyecto inmobiliario <strong>ficticio</strong> creado para demostrar LeadFlow IA: captación de leads con IA y automatización.</p>
+    </div>
+    <div>
+      <p class="pie-titulo">Fotografías</p>
+      <p class="pie-texto creditos">
+        De <a href="https://unsplash.com/?utm_source=leadflow_ia&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>:
+        @for (f of creditos; track f.id; let ultimo = $last) {
+          <a [href]="'https://unsplash.com/@' + f.autor + '?utm_source=leadflow_ia&utm_medium=referral'" target="_blank" rel="noopener">&#64;{{ f.autor }}</a>{{ ultimo ? '.' : ', ' }}
+        }
+      </p>
+    </div>
+  </div>
+  <p class="container pie-copy">© {{ anio }} Altos del Valle · Demo de portafolio</p>
+</footer>
