@@ -26,7 +26,7 @@ Panel interno Angular (login, leads, estados, dashboard)
 |---|---|
 | `frontend/` | App Angular (standalone + signals) |
 | `n8n/` | `docker-compose.yml` + workflow exportado |
-| `supabase/` | `schema.sql` (tablas + políticas RLS) |
+| `supabase/` | `schema.sql` (tablas + RLS), plantillas de correo y [guía de configuración](supabase/README.md) |
 | `scripts/` | `generar_leads.py` (leads ficticios de prueba) |
 | `docs/` | Arquitectura y capturas |
 
