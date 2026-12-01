@@ -48,6 +48,7 @@ Panel interno (Angular) · solo miembros aprobados del equipo
 ```
 
 Más detalle (diagrama de secuencia, modelo de datos y capas de seguridad) en **[docs/arquitectura.md](docs/arquitectura.md)**.
+Cómo usarlo, administrarlo y resolver problemas: **[docs/manual.md](docs/manual.md)**.
 
 ### Decisiones técnicas (y por qué)
 
@@ -127,7 +128,7 @@ Sin el túnel, la landing y el panel funcionan, y el formulario avisa que la aut
 | [`n8n/`](n8n/) | `docker-compose.yml` y workflows exportados (sin credenciales) |
 | [`supabase/`](supabase/) | `schema.sql` (tablas, trigger, RLS), plantillas de correo y [guía de configuración](supabase/README.md) |
 | [`scripts/`](scripts/) | `n8n_configurar.py` (credenciales + import) y `generar_leads.py` (pruebas y datos de demo) |
-| [`docs/`](docs/) | [Arquitectura](docs/arquitectura.md) y capturas |
+| [`docs/`](docs/) | [Manual de uso](docs/manual.md), [arquitectura](docs/arquitectura.md) y capturas |
 | [`.github/workflows/`](.github/workflows/) | CI (tests + build) y deploy a GitHub Pages |
 
 ---
