@@ -112,7 +112,7 @@ export class Landing {
     } catch (e) {
       this.errorEnvio.set(
         e instanceof Error && e.message === DEMO_SIN_BACKEND
-          ? 'Esta es la demo pública: la automatización (n8n) solo está conectada durante las presentaciones. Mira el video del flujo completo en GitHub.'
+          ? 'Esta es la demo pública: la automatización (n8n) solo está conectada durante las presentaciones. El flujo completo está documentado en el repositorio de GitHub.'
           : 'No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo en unos segundos.',
       );
       this.captcha()?.reiniciar(); // el token ya se usó: hace falta uno nuevo

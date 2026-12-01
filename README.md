@@ -7,7 +7,7 @@
 >
 > 🇬🇧 **AI-powered real-estate lead capture & automation.** A web form captures the prospect, an AI classifies it and emails a reply, the salesperson gets a Telegram alert for hot leads, and the team manages everything in a dashboard. [English version below ↓](#-english)
 
-**🌐 Demo:** [mauroalberto080405-create.github.io/leadflow-ia](https://mauroalberto080405-create.github.io/leadflow-ia/) · **🎬 Video (60–90 s):** _pendiente / coming soon_
+**🌐 Demo:** [mauroalberto080405-create.github.io/leadflow-ia](https://mauroalberto080405-create.github.io/leadflow-ia/)
 
 **Stack:** Angular 22 · Supabase (Auth + PostgreSQL + RLS) · n8n · Google Gemini · Gmail · Telegram · Google Sheets · Cloudflare Turnstile · Chart.js · GitHub Actions
 
