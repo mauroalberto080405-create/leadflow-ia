@@ -287,6 +287,16 @@ docker compose -f n8n/docker-compose.yml --env-file .env up -d
 
 Los correos de prueba llegan a alias de tu Gmail (`tu_correo+lead1@gmail.com`…). Para limpiar, usa el `delete` de [7.3](#73-datos).
 
+### Antes de una demo: poner al día las fechas
+
+El gráfico "Leads por día" muestra 14 días. Si los leads de prueba son antiguos, sale vacío:
+
+```powershell
+python scripts/actualizar_demo.py
+```
+
+Mueve solo los leads ficticios para que el más reciente sea de hoy. No necesita Docker.
+
 ### 9.3 Prueba manual de 2 minutos
 
 1. Lead caliente desde la landing → correo + Telegram + fila en Sheets.
