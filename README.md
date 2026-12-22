@@ -97,7 +97,7 @@ cd frontend && npm install && npm start  # http://localhost:4200
 
 ### Pruebas
 
-- **Frontend (Vitest, 40 tests):** `AuthService`, guards (`authGuard`, `equipoGuard`, `invitadoGuard`) con Supabase simulado, validadores de contraseña, normalización de teléfono, origen UTM y cálculo de métricas. Corren en cada push en **GitHub Actions**.
+- **Frontend (Vitest, 46 tests):** `AuthService`, guards (`authGuard`, `equipoGuard`, `invitadoGuard`) con Supabase simulado, validadores de contraseña, normalización de teléfono, origen UTM , cálculo de métricas y simulación de la demo. Corren en cada push en **GitHub Actions**.
 - **Flujo completo (n8n):** `python scripts/generar_leads.py casos` envía 7 casos con resultado esperado: lead caliente, frío, tibio, *prompt injection*, email inválido, teléfono inválido y sin captcha → **7/7**. Para no resolver captchas a mano se usa la *secret key* de prueba oficial de Cloudflare y luego se vuelve a la real.
 - **Probado a mano:** registro con correo de confirmación, acceso denegado a usuario no aprobado, login con Google, recuperación de contraseña, cambio de estado e historial.
 
@@ -142,7 +142,7 @@ Sin el túnel, la landing y el panel funcionan, y el formulario muestra una simu
 **Highlights**
 - Two-layer database security: PostgreSQL `GRANT`s + Row Level Security; only approved team emails can read leads, and only the `status` column is writable from the browser.
 - Prompt-injection resistant prompt, schema-validated AI output, and a fallback so **no lead is lost** when the AI is unavailable.
-- 40 unit tests (Vitest) + 7 end-to-end workflow cases, CI on GitHub Actions, deployed to GitHub Pages.
+- 46 unit tests (Vitest) + 7 end-to-end workflow cases, CI on GitHub Actions, deployed to GitHub Pages.
 - No secrets in the repo; n8n credentials are created from a local `.env` by a script.
 
 **Honest limitations:** WhatsApp and Meta Ads are simulated via UTM parameters; n8n runs locally (Docker + tunnel for demos); Gmail SMTP is demo-grade; all data is fictional.

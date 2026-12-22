@@ -258,7 +258,7 @@ Entra a http://localhost:5678.
 
 ## 9. Pruebas
 
-### 9.1 Tests del frontend (40)
+### 9.1 Tests del frontend (46)
 
 ```powershell
 cd frontend
@@ -323,7 +323,7 @@ gh workflow run deploy.yml
 ## 11. Publicación y CI
 
 - **Cada `git push` a `main`:**
-  - **CI**: instala, corre los 40 tests, hace el build y valida scripts y workflows.
+  - **CI**: instala, corre los 46 tests, hace el build y valida scripts y workflows.
   - **Deploy**: publica el frontend en GitHub Pages (~2 min).
 - **Ver el estado:** pestaña **Actions** del repo, o `gh run list --limit 5`.
 - **Dominio nuevo** (si algún día publicas en otro sitio): agrégalo en
