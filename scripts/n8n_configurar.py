@@ -105,8 +105,8 @@ def crear_credenciales() -> None:
 
 
 def importar_workflow() -> None:
-    # 1) Workflow de avisos de error (no se activa: lo dispara n8n cuando falla el principal)
-    id_errores = subir(RAIZ / "n8n" / "leadflow-errores.workflow.json", activar=False)
+    # 1) Workflow de avisos de error (debe estar activo o n8n no lo ejecuta cuando falla el principal)
+    id_errores = subir(RAIZ / "n8n" / "leadflow-errores.workflow.json", activar=True)
     # 2) Workflow principal, enlazado al de errores
     subir(ARCHIVO_WORKFLOW, activar=True, error_workflow=id_errores)
     print("✓ Webhook activo: POST http://localhost:5678/webhook/lead")

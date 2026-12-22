@@ -238,7 +238,7 @@ Entra a http://localhost:5678.
 
 - **Workflows:**
   - **LeadFlow · Captación de leads** → el flujo principal. Debe estar **activo**.
-  - **LeadFlow · Avisos de error** → se dispara solo cuando falla el principal (no necesita estar activo).
+  - **LeadFlow · Avisos de error** → se dispara solo cuando falla el principal (también debe estar **activo**).
 - **Executions:** historial de cada lead procesado. Verde = bien; rojo = falló. Clic para ver qué recibió y produjo cada nodo (útil para depurar o reprocesar a mano un lead).
 - **Pausar la automatización:** desactiva el interruptor del workflow principal (el formulario dejará de funcionar).
 - **Volver a importar el workflow** (si lo cambias en el repo o lo rompes en la interfaz):
