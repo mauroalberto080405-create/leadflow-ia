@@ -18,22 +18,18 @@ export const HERO: Foto = {
 
 export const BENEFICIOS = [
   {
-    icono: 'hoja',
     titulo: 'Naturaleza todo el año',
     texto: 'Lotes rodeados de áreas verdes, aire limpio y vistas abiertas al valle.',
   },
   {
-    icono: 'regla',
-    titulo: 'Lotes desde 1 000 m²',
+    titulo: 'Lotes desde 1 000 m²',
     texto: 'Espacio para tu casa de campo, un huerto o simplemente desconectarte.',
   },
   {
-    icono: 'mano',
     titulo: 'Te acompañamos',
     texto: 'Un asesor resuelve tus dudas y te guía en cada paso de la compra.',
   },
   {
-    icono: 'mapa',
     titulo: 'Visitas guiadas',
     texto: 'Agenda una visita y recorre los lotes antes de decidir.',
   },
@@ -42,7 +38,7 @@ export const BENEFICIOS = [
 export const LOTES: (Foto & { nombre: string; area: string; texto: string })[] = [
   {
     nombre: 'Lote Mirador',
-    area: '1 200 m²',
+    area: '1 200 m²',
     texto: 'En la parte alta, con vista completa al valle.',
     id: '1560399426-06832ce23278',
     alt: 'Campo verde de montaña bajo un cielo despejado',
@@ -50,7 +46,7 @@ export const LOTES: (Foto & { nombre: string; area: string; texto: string })[] =
   },
   {
     nombre: 'Lote Río',
-    area: '1 500 m²',
+    area: '1 500 m²',
     texto: 'Cerca del cauce, ideal para quienes buscan frescura.',
     id: '1759670277915-1c36e5b2e2f8',
     alt: 'Río que fluye entre montañas verdes',
@@ -58,7 +54,7 @@ export const LOTES: (Foto & { nombre: string; area: string; texto: string })[] =
   },
   {
     nombre: 'Lote Pradera',
-    area: '1 000 m²',
+    area: '1 000 m²',
     texto: 'Terreno plano, listo para construir tu casa de campo.',
     id: '1657283547329-3b57b67716db',
     alt: 'Pequeña casa de madera en medio de un campo',
@@ -66,7 +62,7 @@ export const LOTES: (Foto & { nombre: string; area: string; texto: string })[] =
   },
   {
     nombre: 'Lote Cumbre',
-    area: '1 800 m²',
+    area: '1 800 m²',
     texto: 'El más amplio, rodeado de vegetación nativa.',
     id: '1786911863182-4568b3c94f31',
     alt: 'Chalet rústico de madera con balcones en la montaña',
@@ -74,7 +70,7 @@ export const LOTES: (Foto & { nombre: string; area: string; texto: string })[] =
   },
   {
     nombre: 'Lote Bosque',
-    area: '1 300 m²',
+    area: '1 300 m²',
     texto: 'Entre árboles, perfecto para una cabaña.',
     id: '1787422447429-837a803ff0f9',
     alt: 'Cabaña de madera en forma de A entre árboles',
@@ -82,7 +78,7 @@ export const LOTES: (Foto & { nombre: string; area: string; texto: string })[] =
   },
   {
     nombre: 'Lote Atardecer',
-    area: '1 100 m²',
+    area: '1 100 m²',
     texto: 'Orientado al oeste para ver caer el sol cada tarde.',
     id: '1600529319313-1a3a0fa31bd6',
     alt: 'Casa de madera en un campo al atardecer',
@@ -114,8 +110,8 @@ export const PREGUNTAS = [
 ];
 
 export const PRESUPUESTOS = [
-  { valor: '<30k', texto: 'Menos de US$ 30 000' },
-  { valor: '30k-60k', texto: 'US$ 30 000 – 60 000' },
-  { valor: '60k-100k', texto: 'US$ 60 000 – 100 000' },
-  { valor: '>100k', texto: 'Más de US$ 100 000' },
+  { valor: '<30k', texto: 'Menos de US$ 30 000' },
+  { valor: '30k-60k', texto: 'US$ 30 000 – 60 000' },
+  { valor: '60k-100k', texto: 'US$ 60 000 – 100 000' },
+  { valor: '>100k', texto: 'Más de US$ 100 000' },
 ] as const;

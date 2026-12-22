@@ -4,7 +4,7 @@ name: Deploy a GitHub Pages
 # La URL del webhook de n8n (túnel público) se toma, en este orden, de:
 #   1) el campo "webhook_url" al lanzarlo a mano (Actions → Deploy → Run workflow)
 #   2) la variable del repositorio LEAD_WEBHOOK_URL
-# Si no hay ninguna, el formulario muestra un aviso de "demo pública sin backend".
+# Si no hay ninguna, el formulario muestra una simulación (no envía nada).
 
 on:
   push:
@@ -52,7 +52,7 @@ jobs:
             sed -i "s#__LEAD_WEBHOOK_URL__#${URL}#" src/environments/environment.ts
             echo "Webhook configurado"
           else
-            echo "Sin webhook: el formulario mostrará el aviso de demo pública"
+            echo "Sin webhook: el formulario mostrará la simulación"
           fi
 
       - name: Build para GitHub Pages

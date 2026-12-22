@@ -8,7 +8,7 @@ h1 { font-size: clamp(26px, 4vw, 34px); color: var(--text); margin: 0; }
 .tarjeta { padding: 20px; }
 .tarjeta p { margin: 0; }
 .etiqueta { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.valor { font-family: var(--font-title); font-size: 40px; font-weight: 700; color: var(--text); line-height: 1.2; margin: 6px 0 2px !important; }
+.valor { font-family: var(--font-title); font-variant-numeric: lining-nums; font-size: 40px; font-weight: 700; color: var(--text); line-height: 1.2; margin: 6px 0 2px !important; }
 .detalle { font-size: 13px; color: var(--muted); }
 .destacada { border-color: color-mix(in srgb, #e5533d 40%, var(--border)); }
 .destacada .valor { color: #e5533d; }

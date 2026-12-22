@@ -110,7 +110,7 @@ cloudflared tunnel --url http://localhost:5678          # da una URL https://xxx
 gh workflow run deploy.yml -f webhook_url=https://xxxx.trycloudflare.com/webhook/lead
 ```
 
-Sin el túnel, la landing y el panel funcionan, y el formulario avisa que la automatización solo está conectada durante las presentaciones.
+Sin el túnel, la landing y el panel funcionan, y el formulario muestra una simulación rotulada (reglas en el navegador, sin enviar ni guardar datos).
 
 ### Limitaciones (honestas)
 

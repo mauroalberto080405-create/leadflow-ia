@@ -22,7 +22,7 @@ export class Reveal implements OnDestroy {
             this.observer?.disconnect();
           }
         },
-        { threshold: 0.15 },
+        { threshold: 0.05 },
       );
       this.observer.observe(this.el.nativeElement);
     });

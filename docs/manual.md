@@ -310,7 +310,7 @@ cloudflared tunnel --url http://localhost:5678
 gh workflow run deploy.yml -f webhook_url=https://xxxx.trycloudflare.com/webhook/lead
 ```
 
-Al terminar la demo, cierra el túnel (`Ctrl+C`). Para volver al aviso de "demo pública" vuelve a publicar sin URL:
+Al terminar la demo, cierra el túnel (`Ctrl+C`). Para volver a la simulación vuelve a publicar sin URL:
 
 ```powershell
 gh workflow run deploy.yml
@@ -339,7 +339,7 @@ gh workflow run deploy.yml
 |---|---|---|
 | El captcha dice **"No es posible conectarse al sitio web"** | El dominio no está en el widget de Turnstile | Agregar el hostname y pulsar **Update** al final de la página |
 | Formulario: *"No pudimos enviar tu mensaje…"* | n8n apagado o workflow inactivo | Abrir Docker, `docker compose … up -d`, revisar que el workflow esté activo |
-| Formulario público: *"Esta es la demo pública…"* | El sitio se publicó sin túnel | Ver [sección 10](#10-demo-pública-en-vivo-túnel) |
+| El formulario público muestra **"Así se atendería tu mensaje"** en vez de enviar | El sitio se publicó sin túnel: es la simulación | Ver [sección 10](#10-demo-pública-en-vivo-túnel) |
 | Leads guardados **sin temperatura** | Gemini sin cuota o caído (error 429) | Esperar al día siguiente o cambiar `GEMINI_MODEL`; clasificar a mano |
 | No llegan correos; en n8n: **"self-signed certificate"** | El antivirus (Norton) intercepta el correo cifrado | Verificar que existe `n8n/certs/extra-ca.pem` (certificado raíz de Norton) y reiniciar n8n |
 | Telegram: **"can't parse entities"** | Formato del mensaje | El workflow usa HTML escapado; reimportarlo con `n8n_configurar.py workflow` |
